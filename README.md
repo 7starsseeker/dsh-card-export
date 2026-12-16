@@ -89,6 +89,8 @@ Pass `--no-render-ui` to always see raw JSON.
 
 **Verified against DSH 0.2.2-rc.5 on 2026-11-19.** The plugin uses only `ctx.skills.registerProvider()` and `ctx.effect()`; between the published host 0.2.2-rc.3 and 0.2.2-rc.5 `@deepseek-ai/dsh-skill` — and every other package this plugin stands on — is byte-identical, with only version fields in `package.json` changing. On the running rc.5 host the session skill catalogue lists both `report-card` and `transcript-card` with their `SKILL.md` descriptions, and `node tools/smoke-plugin.mjs` is 22/22. Not re-run this round: `npm run smoke`, whose rasterisation steps need a real browser render (minutes, not seconds).
 
+**Re-checked 2026-12-16 on DSH 0.3.0-rc.3.** Quick contract check against the shipped rc.3 host packages, not a re-run of the slow suites: the plugin still touches only `ctx.skills.registerProvider()` and `ctx.effect()`. `@deepseek-ai/dsh-skill` 0.3.0-rc.3 still exports `BUNDLED_SKILL_RANK` (600) and `registerProvider(create: (control: SkillProviderControl) => SkillProvider)` with the `{ signal, invalidate }` control; its `lib/` and `src/` are unchanged from 0.3.0-rc.2, and the plugin's call shape matches. On the running rc.3 host both `report-card` and `transcript-card` are listed in the session skill catalogue. Not re-run this round: `node tools/smoke-plugin.mjs` and `npm run smoke` (rasterisation needs a real browser render).
+
 Without a browser it still works, but only PDF or HTML is produced.
 
 ## Install
